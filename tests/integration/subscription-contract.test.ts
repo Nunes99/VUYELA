@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_subscription_entitlements.sql"),
+  join(process.cwd(), "supabase/migrations/20260820075405_implement_subscription_entitlements.sql"),
   "utf8"
 );
 const adminActions = readFileSync(join(process.cwd(), "features/admin/actions.ts"), "utf8");

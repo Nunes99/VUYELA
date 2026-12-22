@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_platform_administration.sql"),
+  join(process.cwd(), "supabase/migrations/20260820065317_implement_platform_administration.sql"),
   "utf8"
 );
 const hardeningMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/harden_platform_administration.sql"),
+  join(process.cwd(), "supabase/migrations/20260820065455_harden_platform_administration.sql"),
   "utf8"
 );
 const actions = readFileSync(join(process.cwd(), "features/admin/actions.ts"), "utf8");

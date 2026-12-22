@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/restrict_business_sensitive_columns.sql"),
+  join(process.cwd(), "supabase/migrations/20260822154843_restrict_business_sensitive_columns.sql"),
   "utf8"
 );
 const nextConfig = readFileSync(join(process.cwd(), "next.config.mjs"), "utf8");

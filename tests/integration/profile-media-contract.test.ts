@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/manage_profile_media.sql"),
+  join(process.cwd(), "supabase/migrations/20260901155845_manage_profile_media.sql"),
   "utf8"
 );
 const mediaService = readFileSync(join(process.cwd(), "lib/profile-media.ts"), "utf8");

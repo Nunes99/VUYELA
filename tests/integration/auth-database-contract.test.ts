@@ -6,27 +6,27 @@ import { describe, expect, it } from "vitest";
 const migration = readFileSync(
   join(
     process.cwd(),
-    "supabase/migrations/ensure_auth_profiles_and_atomic_business_onboarding.sql"
+    "supabase/migrations/20260818120659_ensure_auth_profiles_and_atomic_business_onboarding.sql"
   ),
   "utf8"
 );
 const accountSeparationMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/separate_customer_business_accounts.sql"),
+  join(process.cwd(), "supabase/migrations/20260826185949_separate_customer_business_accounts.sql"),
   "utf8"
 );
 const businessTeamMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/support_business_team_accounts.sql"),
+  join(process.cwd(), "supabase/migrations/20260826194550_support_business_team_accounts.sql"),
   "utf8"
 );
 const businessRegistrationMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/persist_business_signup_branch_details.sql"),
+  join(process.cwd(), "supabase/migrations/20260830080017_persist_business_signup_branch_details.sql"),
   "utf8"
 );
 const actions = readFileSync(join(process.cwd(), "features/auth/actions.ts"), "utf8");
 const forms = readFileSync(join(process.cwd(), "features/auth/forms.tsx"), "utf8");
 const callback = readFileSync(join(process.cwd(), "app/(auth)/auth/callback/route.ts"), "utf8");
 const consolidatedPolicies = readFileSync(
-  join(process.cwd(), "supabase/migrations/consolidate_select_policies.sql"),
+  join(process.cwd(), "supabase/migrations/20260818120913_consolidate_select_policies.sql"),
   "utf8"
 );
 

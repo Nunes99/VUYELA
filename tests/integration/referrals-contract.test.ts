@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_referral_programs.sql"),
+  join(process.cwd(), "supabase/migrations/20260820061128_implement_referral_programs.sql"),
   "utf8"
 );
 const hardeningMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/harden_referral_programs.sql"),
+  join(process.cwd(), "supabase/migrations/20260820061345_harden_referral_programs.sql"),
   "utf8"
 );
 const customerPage = readFileSync(join(process.cwd(), "app/cliente/indicacoes/page.tsx"), "utf8");

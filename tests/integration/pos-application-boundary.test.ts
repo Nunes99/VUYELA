@@ -11,11 +11,11 @@ const teamActions = readFileSync(
   "utf8"
 );
 const operatorMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/provision_pos_operator_credentials.sql"),
+  join(process.cwd(), "supabase/migrations/20260827183012_provision_pos_operator_credentials.sql"),
   "utf8"
 );
 const operatorHardeningMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/harden_pos_operator_provisioning.sql"),
+  join(process.cwd(), "supabase/migrations/20260827183456_harden_pos_operator_provisioning.sql"),
   "utf8"
 );
 const operatorForm = readFileSync(

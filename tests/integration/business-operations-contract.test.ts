@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_business_operations.sql"),
+  join(process.cwd(), "supabase/migrations/20260825031727_implement_business_operations.sql"),
   "utf8"
 );
 const actions = readFileSync(
@@ -12,11 +12,11 @@ const actions = readFileSync(
   "utf8"
 );
 const campaignEditMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/extend_business_campaign_management.sql"),
+  join(process.cwd(), "supabase/migrations/20260825050958_extend_business_campaign_management.sql"),
   "utf8"
 );
 const notificationIndexMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/index_notification_campaign_tenant_fk.sql"),
+  join(process.cwd(), "supabase/migrations/20260825051316_index_notification_campaign_tenant_fk.sql"),
   "utf8"
 );
 

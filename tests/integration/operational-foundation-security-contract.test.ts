@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/secure_operational_flow_foundation.sql"),
+  join(process.cwd(), "supabase/migrations/20260824222035_secure_operational_flow_foundation.sql"),
   "utf8"
 ).replace(/\r\n/g, "\n");
 const posPaymentSettings = readFileSync(
@@ -13,7 +13,7 @@ const posPaymentSettings = readFileSync(
 );
 const posActions = readFileSync(join(process.cwd(), "features/pos/actions.ts"), "utf8");
 const privilegeMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/restrict_operational_flow_privileges.sql"),
+  join(process.cwd(), "supabase/migrations/20260824222633_restrict_operational_flow_privileges.sql"),
   "utf8"
 );
 

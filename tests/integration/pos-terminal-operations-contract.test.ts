@@ -4,19 +4,19 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_pos_terminal_operations.sql"),
+  join(process.cwd(), "supabase/migrations/20260825075616_implement_pos_terminal_operations.sql"),
   "utf8"
 );
 const configurationMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/configure_pos_terminal_and_payment_channels.sql"),
+  join(process.cwd(), "supabase/migrations/20260827082238_configure_pos_terminal_and_payment_channels.sql"),
   "utf8"
 );
 const checkoutMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_cart_first_pos_checkout.sql"),
+  join(process.cwd(), "supabase/migrations/20260828224821_implement_cart_first_pos_checkout.sql"),
   "utf8"
 );
 const mpesaMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/integrate_mpesa_pos_payments.sql"),
+  join(process.cwd(), "supabase/migrations/20260829175419_integrate_mpesa_pos_payments.sql"),
   "utf8"
 );
 const actions = readFileSync(join(process.cwd(), "features/pos/actions.ts"), "utf8");
