@@ -340,8 +340,8 @@ test("renders every settings and payment frame without horizontal overflow", asy
     await page.goto(`/dev/pos?ecra=definicoes&vista=${view}`);
     // Streaming can briefly retain a hidden copy; reject duplicate visible layouts.
     const layout = pos.locator(".pos-figma-settings-layout:visible");
+    await layout.waitFor({ state: "visible" });
     await expect(layout).toHaveCount(1);
-    await expect(layout).toBeVisible();
     if (isMobile) {
       await expect(layout.locator(".pos-figma-mobile-breadcrumb")).toContainText(mobileLabel);
     } else {
@@ -353,8 +353,8 @@ test("renders every settings and payment frame without horizontal overflow", asy
   for (const [method, heading, mobileLabel] of paymentFrames) {
     await page.goto(`/dev/pos?ecra=pagamentos&metodo=${method}`);
     const layout = pos.locator(".pos-figma-settings-layout:visible");
+    await layout.waitFor({ state: "visible" });
     await expect(layout).toHaveCount(1);
-    await expect(layout).toBeVisible();
     if (isMobile) {
       await expect(layout.locator(".pos-figma-mobile-breadcrumb")).toContainText(mobileLabel);
     } else {

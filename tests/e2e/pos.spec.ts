@@ -38,7 +38,12 @@ test("protects payment configuration in the business application", async ({ page
 });
 
 test("redirects the legacy POS payment address to business settings", async ({ page }) => {
-  await page.goto("/pos/definicoes/pagamentos?metodo=mpesa");
+  const destination = /\/negocio\/definicoes\/pagamentos\?metodo=mpesa$/;
+  await page.goto("/pos/definicoes/pagamentos?metodo=mpesa", { waitUntil: "commit" });
+  // The streamed redirect can supersede an in-flight navigation to the same destination.
+  await page.waitForFunction((pattern) => new RegExp(pattern).test(location.href), destination.source);
 
-  await expect(page).toHaveURL(/\/negocio\/definicoes\/pagamentos\?metodo=mpesa$/);
+  await page.locator(".auth-shell:visible").waitFor();
+  await expectUnavailablePortal(page);
+  await expect(page).toHaveURL(destination);
 });

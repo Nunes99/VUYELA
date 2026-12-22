@@ -15,7 +15,7 @@ test("keeps every authentication surface readable and inside the viewport", asyn
   test.setTimeout(120_000);
 
   for (const route of authenticationRoutes) {
-    await page.goto(route);
+    await page.goto(route, { waitUntil: "domcontentloaded" });
     await auth
       .locator('input:not([type="hidden"]), button')
       .first()
@@ -120,8 +120,10 @@ test("uses a compact business menu on mobile without exposing the customer porta
   test.skip(testInfo.project.name !== "mobile-chrome", "Mobile navigation contract");
 
   await page.goto("/dev/business");
-  await expect(page.locator(".business-portal__mobile-brand")).toBeVisible();
-  await page.locator('summary[aria-label="Abrir navegação do negócio"]').click();
+  const portal = page.locator(".business-portal:visible");
+  await expect(portal).toHaveCount(1);
+  await expect(portal.locator(".business-portal__mobile-brand")).toBeVisible();
+  await portal.getByLabel("Abrir navegação do negócio", { exact: true }).click();
 
   const mobileNavigation = page.getByRole("navigation", { name: "Navegação móvel do negócio" });
   await expect(mobileNavigation).toBeVisible();

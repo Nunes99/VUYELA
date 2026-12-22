@@ -2,9 +2,10 @@ import { expect, test, type Route } from "@playwright/test";
 
 test.use({ serviceWorkers: "allow" });
 
-test("exposes four independently installable applications and one safe worker", async ({
+test("exposes four independently installable applications", async ({
   page
 }) => {
+  test.setTimeout(120_000);
   test.setTimeout(120_000);
   const applications = [
     {
@@ -64,7 +65,9 @@ test("exposes four independently installable applications and one safe worker", 
     "href",
     "/pwa/pos/manifest.webmanifest"
   );
+});
 
+test("activates the root worker on the customer portal", async ({ page }) => {
   const workerResponse = await page.request.get("/sw.js");
   expect(workerResponse.ok()).toBe(true);
   expect(workerResponse.headers()["content-type"]).toContain("application/javascript");

@@ -31,7 +31,7 @@ Branch: `codex/vuyela-fluid-design-system-2`. Sem merge ou deploy automático.
 
 - [x] 0 — Baseline e inventário: arquitetura auditada; baseline da continuação em `6e51706`.
 - [x] 1 — Fundamentos e demonstrador: gates locais aprovados e evidências arquivadas em 05/11/2026.
-- [ ] 2 — Público/Rede Viva: em implementação após aprovação da fase 1 (`c399f78`).
+- [x] 2 — Público/Rede Viva: gates locais aprovados em 22/12/2026, com suite integral e repetição dirigida do teste de geometria de autenticação. Evidências em `docs/qa/FLUID_DESIGN_SYSTEM_2_PHASE_2.md`.
 - [ ] 3 — Cliente/cartão: depende da validação visual e QR.
 - [ ] 4 — Negócio/Admin: superfícies secundárias, tabelas sólidas.
 - [ ] 5 — POS/PWA: sem animações transacionais, validar manifestos/cache.
@@ -62,7 +62,7 @@ fica documentada separadamente. A fase 2 foi iniciada; fases seguintes não inic
 - Gate próprio: lint, typecheck, unit/integration, DS build, produção, Playwright relevante e
   revisão visual antes de qualquer fase 3. Não alterar dados, autenticação ou contratos PWA.
 
-## Fase 3 — plano condicionado à aprovação da fase 2
+## Fase 3 — plano após aprovação da fase 2
 
 - Reutilizar `features/customer-cards/customer-card-visual.tsx`, incluindo frente/verso,
   emissor, número, valores confirmados e QR. Reflexo decorativo separado, sem filtro sobre o QR.

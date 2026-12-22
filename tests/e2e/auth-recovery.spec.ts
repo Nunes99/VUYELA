@@ -50,7 +50,15 @@ test("shows a send failure instead of reporting that an email was sent", async (
   const auth = page.locator(".auth-shell:visible");
   await page.goto("/recuperar-acesso");
   await auth.getByLabel("E-mail").fill("ana@vuyela.co.mz");
-  await page.getByRole("button", { name: "Enviar link" }).click();
+  const [submission] = await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" &&
+        new URL(response.url()).pathname === "/recuperar-acesso"
+    ),
+    page.getByRole("button", { name: "Enviar link" }).click()
+  ]);
+  await submission.finished();
 
   await expect(auth.locator(".auth-form").getByRole("alert")).toContainText(
     "O acesso à conta está temporariamente indisponível"
