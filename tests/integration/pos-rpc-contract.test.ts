@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_pos_card_lookup_rpc.sql"),
+  join(process.cwd(), "supabase/migrations/20260817233852_create_pos_card_lookup_rpc.sql"),
   "utf8"
 );
 const extendedLookupMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/extend_pos_customer_identification.sql"),
+  join(process.cwd(), "supabase/migrations/20260822181550_extend_pos_customer_identification.sql"),
   "utf8"
 );
 

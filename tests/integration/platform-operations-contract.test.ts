@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/implement_platform_operations.sql"),
+  join(process.cwd(), "supabase/migrations/20260825113023_implement_platform_operations.sql"),
   "utf8"
 );
 const actions = readFileSync(join(process.cwd(), "features/admin/actions.ts"), "utf8").replace(

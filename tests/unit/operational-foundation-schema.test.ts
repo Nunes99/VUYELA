@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_operational_flow_foundation.sql"),
+  join(process.cwd(), "supabase/migrations/20260824222015_create_operational_flow_foundation.sql"),
   "utf8"
 );
 const indexMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/index_operational_foreign_keys.sql"),
+  join(process.cwd(), "supabase/migrations/20260824223119_index_operational_foreign_keys.sql"),
   "utf8"
 );
 

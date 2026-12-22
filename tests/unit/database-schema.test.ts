@@ -1,22 +1,30 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+it("keeps all Supabase migrations discoverable with unique versions", () => {
+  const files = readdirSync(join(process.cwd(), "supabase/migrations"))
+    .filter((name) => name.endsWith(".sql"));
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) expect(file).toMatch(/^\d{14}_[a-z0-9_]+\.sql$/);
+  expect(new Set(files.map((file) => file.slice(0, 14))).size).toBe(files.length);
+});
+
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_vuyela_core_schema.sql"),
+  join(process.cwd(), "supabase/migrations/20260817233118_create_vuyela_core_schema.sql"),
   "utf8"
 );
 const searchMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/add_branch_opening_hours.sql"),
+  join(process.cwd(), "supabase/migrations/20260817234009_add_branch_opening_hours.sql"),
   "utf8"
 );
 const campaignsMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_campaign_management.sql"),
+  join(process.cwd(), "supabase/migrations/20260817234148_create_campaign_management.sql"),
   "utf8"
 );
 const notificationsMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_notification_delivery.sql"),
+  join(process.cwd(), "supabase/migrations/20260818185733_create_notification_delivery.sql"),
   "utf8"
 );
 

@@ -7,24 +7,24 @@ Supabase PostgreSQL is the system of record. Schema changes must be implemented 
 The initial schema and RLS migrations live in:
 
 ```text
-supabase/migrations/create_vuyela_core_schema.sql
-supabase/migrations/enable_tenant_row_level_security.sql
-supabase/migrations/create_loyalty_engine_rpcs.sql
-supabase/migrations/create_pos_card_lookup_rpc.sql
-supabase/migrations/create_business_dashboard_rpc.sql
-supabase/migrations/add_branch_opening_hours.sql
-supabase/migrations/create_campaign_management.sql
-supabase/migrations/ensure_auth_profiles_and_atomic_business_onboarding.sql
-supabase/migrations/create_notification_delivery.sql
-supabase/migrations/secure_notification_read_updates.sql
-supabase/migrations/restrict_notification_read_column.sql
-supabase/migrations/implement_referral_programs.sql
-supabase/migrations/harden_referral_programs.sql
-supabase/migrations/implement_platform_administration.sql
-supabase/migrations/harden_platform_administration.sql
-supabase/migrations/implement_subscription_entitlements.sql
-supabase/migrations/create_operational_flow_foundation.sql
-supabase/migrations/secure_operational_flow_foundation.sql
+supabase/migrations/20260817233118_create_vuyela_core_schema.sql
+supabase/migrations/20260817233503_enable_tenant_row_level_security.sql
+supabase/migrations/20260817233826_create_loyalty_engine_rpcs.sql
+supabase/migrations/20260817233852_create_pos_card_lookup_rpc.sql
+supabase/migrations/20260817233946_create_business_dashboard_rpc.sql
+supabase/migrations/20260817234009_add_branch_opening_hours.sql
+supabase/migrations/20260817234148_create_campaign_management.sql
+supabase/migrations/20260818120659_ensure_auth_profiles_and_atomic_business_onboarding.sql
+supabase/migrations/20260818185733_create_notification_delivery.sql
+supabase/migrations/20260818185923_secure_notification_read_updates.sql
+supabase/migrations/20260818190050_restrict_notification_read_column.sql
+supabase/migrations/20260820061128_implement_referral_programs.sql
+supabase/migrations/20260820061345_harden_referral_programs.sql
+supabase/migrations/20260820065317_implement_platform_administration.sql
+supabase/migrations/20260820065455_harden_platform_administration.sql
+supabase/migrations/20260820075405_implement_subscription_entitlements.sql
+supabase/migrations/20260824222015_create_operational_flow_foundation.sql
+supabase/migrations/20260824222035_secure_operational_flow_foundation.sql
 ```
 
 FASE 03 defines tables, constraints, indexes, and append-only ledger protection. FASE 04 implements Row Level Security policies and static tenant-isolation tests. FASE 06 implements transactional loyalty RPCs. FASE 09 adds the POS card lookup RPC used before transactional writes. FASE 10 adds the read-only business dashboard RPC.

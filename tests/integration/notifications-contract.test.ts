@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/create_notification_delivery.sql"),
+  join(process.cwd(), "supabase/migrations/20260818185733_create_notification_delivery.sql"),
   "utf8"
 );
 const worker = readFileSync(join(process.cwd(), "features/notifications/worker.ts"), "utf8");
@@ -14,11 +14,11 @@ const emailProvider = readFileSync(
 );
 const cronRoute = readFileSync(join(process.cwd(), "app/api/cron/notifications/route.ts"), "utf8");
 const readSecurityMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/secure_notification_read_updates.sql"),
+  join(process.cwd(), "supabase/migrations/20260818185923_secure_notification_read_updates.sql"),
   "utf8"
 );
 const privilegeMigration = readFileSync(
-  join(process.cwd(), "supabase/migrations/restrict_notification_read_column.sql"),
+  join(process.cwd(), "supabase/migrations/20260818190050_restrict_notification_read_column.sql"),
   "utf8"
 );
 

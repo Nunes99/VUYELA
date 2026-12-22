@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/provision_loyalty_programs_and_card_membership.sql"),
+  join(process.cwd(), "supabase/migrations/20260822172051_provision_loyalty_programs_and_card_membership.sql"),
   "utf8"
 );
 const action = readFileSync(join(process.cwd(), "features/public-marketplace/actions.ts"), "utf8");

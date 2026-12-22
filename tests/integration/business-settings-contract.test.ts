@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const migration = readFileSync(
-  join(process.cwd(), "supabase/migrations/manage_business_configuration.sql"),
+  join(process.cwd(), "supabase/migrations/20260822181556_manage_business_configuration.sql"),
   "utf8"
 ).replace(/\r\n/g, "\n");
 const action = readFileSync(join(process.cwd(), "features/business-settings/actions.ts"), "utf8");
