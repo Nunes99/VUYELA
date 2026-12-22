@@ -4,7 +4,7 @@
 
 - Nome: website público e preferências visuais partilhadas.
 - Branch: `codex/vuyela-fluid-design-system-2`; fase 1 aprovada no commit `c399f78`.
-- Estado: em validação; não avançar para a fase 3 antes de concluir os gates.
+- Estado: aprovada localmente em 22/12/2026 na branch `codex/fluid-phase2-pos-validation`.
 - Objetivo: vidro seletivo, movimento adaptativo e identidade editorial preservada.
 
 ## Diagnóstico e decisões
@@ -43,8 +43,8 @@
 | unit/integration | PASS, 350 testes / 75 ficheiros; 13 afetados repetidos após nova entrada |
 | ds:build | PASS |
 | produção | PASS após correção da importação Server/Client |
-| Playwright | EM EXECUÇÃO, 126 casos nos dois perfis |
-| Visual QA | PENDENTE das capturas finais |
+| Playwright | PASS nos dois perfis, suite completa e repetição dirigida descritas abaixo |
+| Visual QA | PASS, oito larguras e 68 capturas arquivadas |
 | Performance | assets finais medidos; comparação abaixo |
 
 O primeiro build bloqueou a importação do barrel legado pelo layout: Modal/Overlay já usam
@@ -146,7 +146,43 @@ espaçamento de ícones do menu tablet, sem alterações de conteúdo ou navega�
 
 ## Próximo passo
 
-Concluir build, suite browser e revisão comparativa. Arquivar resultados antes de aprovar a fase 2.
+A execução local de 7 de novembro terminou com 122 testes Playwright aprovados, zero falhas
+e quatro exclusões previstas no perfil desktop. O redirecionamento POS e a identificação
+offline passaram nos dois perfis. Também passaram lint, typecheck, 350 testes unitários e de
+integração, build do Design System e build de produção.
+
+A correção POS dessa sessão ficou na cópia local. No novo clone de `main` (`2c5b4cb`), foi
+reaplicada na branch `codex/fluid-phase2-pos-validation`.
+
+A primeira execução no clone, iniciada em 21 de dezembro, confirmou lint, typecheck, 350
+testes unitários e de integração e ambos os builds. Playwright terminou com 116 aprovados,
+6 falhas e 4 exclusões previstas. A identificação offline passou nos dois perfis. Resultados e
+traces estão em `playwright-report/fluid-evidence/phase2/clone-first-run/`.
+
+O redirecionamento POS passou no desktop. No móvel, `waitForURL` recebeu `ERR_ABORTED` durante
+pedidos sucessivos ao destino. O teste agora aguarda o URL observado no documento e verifica
+`metodo=mpesa` e o estado protegido. Os testes de recuperação e de definições POS aguardam a
+resposta da submissão e o layout visível, respetivamente. O menu Negócio usa o portal visível.
+As verificações de teclado e capturas Fluid, assim como as de manifestos e ativação do worker,
+correm em casos separados.
+
+A segunda execução integral terminou com 125 aprovados, 1 falha, 4 exclusões desktop previstas
+e zero flaky. Passaram o redirecionamento POS, a recuperação, os manifestos, o worker e a
+identificação offline nos dois perfis. A única falha ocorreu na versão anterior do teste de
+geometria de autenticação, que esperava o evento `load` de `/cliente`. A versão final aguarda
+`domcontentloaded` e mantém as verificações de visibilidade e geometria. A repetição dirigida
+passou em ambos os perfis (desktop em 41,2 s e móvel em 19,2 s). O lint final e o build de
+produção com verificação de tipos passaram. Os resultados das duas execuções permanecem
+distintos para mostrar exatamente o que foi executado.
+
+Em `playwright-report/fluid-evidence/phase2/`, `clone-second-run/results.json` contém a suite
+integral, `auth-geometry-final.json` contém a repetição, e `evidence-index.json` lista os 71
+artefactos com tamanho e SHA-256. A revisão confirmou foco visível, menu móvel, indicadores
+YL/MZN e gráfico estático. Chromium 151.0.7922.34 com perfis desktop e Pixel 5 emulado. No clone,
+o build emitiu 568 902 bytes de CSS e 1 967 457 de JS. A homepage mantém 116 kB de First Load JS.
+
+A fase 3 pode iniciar pelo cartão digital Cliente, com os seus próprios testes de QR, saldo e
+offline.
 
 ## Notas de migração / descrição de PR
 

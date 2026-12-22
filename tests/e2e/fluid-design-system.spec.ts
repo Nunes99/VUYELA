@@ -1,14 +1,19 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const captureStage = process.env.FLUID_CAPTURE_STAGE ?? "current";
 if (!/^[a-z0-9-]+$/.test(captureStage)) throw new Error("Identificador de captura inválido.");
 
-test("fluid materials remain readable, responsive and keyboard accessible", async ({ page }) => {
+function collectErrors(page: Page) {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
+  return errors;
+}
+
+test("fluid materials remain readable and responsive", async ({ page }) => {
+  const errors = collectErrors(page);
   await page.goto("/dev/design-system");
   await expect(page.locator("html")).toHaveAttribute("data-vy-motion", "system");
   await expect(page.getByRole("article", { name: "Material solid" })).toHaveCSS(
@@ -59,6 +64,13 @@ test("fluid materials remain readable, responsive and keyboard accessible", asyn
       caret: "initial"
     });
   }
+  expect(errors).toEqual([]);
+});
+
+test("fluid preferences, dialogs and tabs remain keyboard accessible", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/dev/design-system");
+  await expect(page.locator("html")).toHaveAttribute("data-vy-motion", "system");
   await page.getByRole("combobox", { name: "Transparência", exact: true }).selectOption("reduce");
   await expect(page.getByRole("article", { name: "Material liquid" })).toHaveCSS(
     "backdrop-filter",
