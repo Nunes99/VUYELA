@@ -226,9 +226,15 @@ grant execute on function public.submit_business_onboarding(
 
 -- Supabase installs this event-trigger helper to protect newly created public tables.
 -- It must remain callable only by the database event trigger itself.
-revoke all on function public.rls_auto_enable() from public;
-revoke all on function public.rls_auto_enable() from anon;
-revoke all on function public.rls_auto_enable() from authenticated;
+do $$
+begin
+  if to_regprocedure('public.rls_auto_enable()') is not null then
+    revoke all on function public.rls_auto_enable() from public;
+    revoke all on function public.rls_auto_enable() from anon;
+    revoke all on function public.rls_auto_enable() from authenticated;
+  end if;
+end;
+$$;
 
 create schema if not exists extensions;
 alter extension citext set schema extensions;
