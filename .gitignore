@@ -13,3 +13,5 @@ test-results/
 !.env.e2e.example
 *.tsbuildinfo
 .vercel
+/supabase/.branches/
+/supabase/.temp/

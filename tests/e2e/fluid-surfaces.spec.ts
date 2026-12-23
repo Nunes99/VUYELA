@@ -34,6 +34,26 @@ for (const [name, route, marker] of surfaces) {
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         `${name} overflow at ${width}px`
       ).toBe(true);
+      if (name === "admin" && width <= 430) {
+        const volume = page.locator(".admin-overview:visible .admin-panel--wide").filter({
+          has: page.getByRole("heading", { name: "Volume transacional (6 meses)" })
+        });
+        const average = volume.locator(".admin-panel__heading p");
+        await expect(average).toBeVisible();
+        await expect(average).toContainText("MZN/mês");
+        const outside = await volume.evaluate((panel) => {
+          const bounds = panel.getBoundingClientRect();
+          return Array.from(
+            panel.querySelectorAll(".admin-panel__heading h2, .admin-panel__heading p")
+          )
+            .filter((element) => {
+              const rect = element.getBoundingClientRect();
+              return rect.left < bounds.left || rect.right > bounds.right;
+            })
+            .map((element) => element.textContent);
+        });
+        expect(outside, `Cabeçalho fora do painel a ${width}px`).toEqual([]);
+      }
       if (name === "admin" && (await page.locator(".admin-donut").isVisible())) {
         const ring = await page.locator(".admin-donut").evaluate((element) => ({
           outer: element.getBoundingClientRect().width,

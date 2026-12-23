@@ -2519,6 +2519,14 @@
 }
 
 @media (max-width: 28rem) {
+  .admin-page .admin-overview .admin-panel__heading > div {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .admin-page .admin-overview .admin-panel__heading p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
   .admin-page .admin-engagement-metrics {
     grid-template-columns: 1fr;
   }

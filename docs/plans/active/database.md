@@ -72,3 +72,13 @@ Completed Phase 03 implementation.
 - Added static migration tests in `tests/unit/database-schema.test.ts`.
 - Updated database architecture and QA acceptance documentation.
 - Final checks passed: `pnpm format`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm ds:build`, `pnpm build`, and `pnpm test:e2e`.
+
+## Seguimento do incidente Supabase Preview — 23/12/2026
+
+1. Conferir as versões locais e remotas, o workflow da branch protegida e os checks do PR #5.
+2. Separar as falhas de infraestrutura das regressões de interface. Reproduzir a geometria
+   do Admin a 320 px e verificar a sincronização da recuperação de acesso com streaming.
+3. Corrigir apenas as causas confirmadas, preservar o histórico remoto e deixar o estado
+   gerado pela CLI do Supabase fora do controlo de versões.
+4. Repetir os gates locais, rever o diff e registar resultados e limites da validação
+   alojada em `docs/qa/SUPABASE_PREVIEW_MIGRATIONS.md`.

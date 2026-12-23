@@ -58,11 +58,12 @@ test("shows a send failure instead of reporting that an email was sent", async (
     ),
     page.getByRole("button", { name: "Enviar link" }).click()
   ]);
-  await submission.finished();
+  // The RSC stream can stay open after the form has rendered its result.
+  expect(submission.ok()).toBe(true);
 
-  await expect(auth.locator(".auth-form").getByRole("alert")).toContainText(
-    "O acesso à conta está temporariamente indisponível"
-  );
+  const alert = auth.locator(".auth-form").getByRole("alert");
+  await expect(alert).toBeVisible();
+  await expect(alert).toContainText("O acesso à conta está temporariamente indisponível");
   await expect(page.getByRole("button", { name: "Enviar link" })).toBeEnabled();
   await expect(auth.getByText("Se existir uma conta com este e-mail")).toHaveCount(0);
 });
